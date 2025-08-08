@@ -62,7 +62,19 @@ This project is built with:
 
 ## How can I deploy this project?
 
+### Option 1: Deploy with Lovable
 Simply open [Lovable](https://lovable.dev/projects/86ac996e-8091-4510-af61-abc16d864f77) and click on Share -> Publish.
+
+### Option 2: Deploy with Vercel (Recommended for Demo)
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run `vercel` in your project directory
+3. Follow the prompts to deploy
+
+### Environment Variables
+For the AI-powered stock recommendations to work, you need to set the following environment variable:
+- `VITE_OPENAI_API_KEY`: Your OpenAI API key
+
+**Note**: The AI features will be disabled if the API key is not provided, but the app will still work with mock data.
 
 ## Can I connect a custom domain to my Lovable project?
 

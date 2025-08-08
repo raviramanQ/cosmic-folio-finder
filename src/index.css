@@ -2,57 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* 91Astrology Design System - AstroStocks Theme
+All colors MUST be HSL for proper theming.
 */
 
 @layer base {
   :root {
+    /* Clean White Background */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 0 0% 20%;
 
+    /* Cards with subtle borders */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 0 0% 20%;
 
+    /* Popover elements */
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 20%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Dark Purple Primary (like 91Astrology) */
+    --primary: 270 100% 25%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Yellow Accent */
+    --secondary: 45 100% 50%;
+    --secondary-foreground: 0 0% 20%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Light Gray Muted */
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Green Success */
+    --accent: 120 61% 84%;
+    --accent-foreground: 0 0% 20%;
 
+    /* Destructive stays similar */
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Light gray borders and inputs */
+    --border: 0 0% 90%;
+    --input: 0 0% 94%;
+    --ring: 270 100% 25%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Custom design tokens */
+    --header-bg: 0 0% 94%;
+    --button-purple: 270 100% 25%;
+    --button-yellow: 45 100% 50%;
+    --success-green: 120 61% 84%;
+    --text-dark: 0 0% 20%;
+    --text-light: 0 0% 45%;
+    
+    /* Animation variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
@@ -101,5 +105,73 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .astro-card {
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: var(--transition-smooth), box-shadow 0.2s;
+  }
+  .astro-card:hover {
+    box-shadow: 0 8px 32px rgba(80, 0, 120, 0.12), 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px) scale(1.015);
+  }
+  .purple-button {
+    background: hsl(var(--button-purple));
+    @apply text-white font-semibold rounded-lg;
+    transition: var(--transition-smooth), transform 0.15s;
+  }
+  .purple-button:hover {
+    background: hsl(270 100% 20%);
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 2px 8px hsl(var(--button-purple) / 0.15);
+  }
+  .purple-button:active {
+    transform: scale(0.98);
+  }
+  .yellow-accent {
+    background: hsl(var(--button-yellow));
+    @apply w-4 h-4 rounded-sm;
+  }
+  .astro-input {
+    @apply bg-input border border-border rounded-lg;
+    transition: var(--transition-smooth), box-shadow 0.2s;
+  }
+  .astro-input:focus {
+    @apply ring-2 ring-primary/50 border-primary;
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.15);
+  }
+  .form-error {
+    @apply text-red-500 text-xs mt-1 mb-2;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .header-bg {
+    background: hsl(var(--header-bg));
+  }
+  .success-section {
+    background: hsl(var(--success-green));
+    @apply rounded-lg p-6;
+  }
+}
+
+@media (max-width: 640px) {
+  .astro-card {
+    padding: 1.25rem !important;
+  }
+  .success-section {
+    padding: 1.25rem !important;
+  }
+  .purple-button {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+  .astro-input {
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
   }
 }
